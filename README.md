@@ -1,2 +1,54 @@
 # CNN
-Dogs vs. Cats Classification: Custom CNN vs. Transfer LearningThis project demonstrates a complete Deep Learning workflow for image classification. It explores two different approaches: building a Convolutional Neural Network (CNN) from scratch and utilizing Transfer Learning with a pre-trained model.📌 Project OverviewThe goal of this task is to classify images of cats and dogs using the TensorFlow/Keras framework. The project highlights the efficiency of Transfer Learning compared to traditional CNN architectures when working with limited datasets.⚙️ Technologies UsedGoogle Colab: Cloud-based environment with T4 GPU acceleration.Kaggle API: For direct dataset streaming into the notebook.TensorFlow & Keras: For model building and training.Matplotlib: For visualizing training history and performance.📂 DatasetSource: Kaggle - Dogs vs Cats DatasetContent: Thousands of labeled images of cats and dogs.Preprocessing: Images were resized to $150 \times 150$ and normalized using ImageDataGenerator.🏗️ Model Architectures1. Custom CNN (Built from Scratch)A sequential model designed to learn features directly from the raw pixels:Three Conv2D layers with ReLU activation for feature extraction.MaxPooling2D layers for spatial down-sampling.Flatten layer followed by a Dense layer (128 units).Sigmoid output layer for binary classification.2. Transfer Learning (MobileNetV2)Leveraging a model pre-trained on the ImageNet dataset:Base Model: MobileNetV2 (weights frozen to preserve learned features).GlobalAveragePooling2D: To reduce the number of parameters and prevent overfitting.Dense Output: A final sigmoid layer for classification.📊 Performance ComparisonFeatureCustom CNNTransfer Learning (MobileNetV2)Training TimeModerateFast (Weights are frozen)Accuracy~70-75%95%+ConvergenceSlowerImmediate improvement📈 VisualizationsThe notebook includes plots for Accuracy and Loss to monitor the training process and ensure the model is not overfitting.🚀 How to RunOpen the .ipynb file in Google Colab.Ensure your kaggle.json API token is configured in the environment variables.Change the Runtime Type to GPU.Run all cells to download the data, train the models, and view the results.AuthorNourhane Elsheikh
+# Dogs vs. Cats Classification: Custom CNN vs. Transfer Learning
+
+This project demonstrates a complete Deep Learning workflow for image classification. It explores two different approaches: building a Convolutional Neural Network (CNN) from scratch and utilizing Transfer Learning with a pre-trained model from Keras.
+
+## Project Overview
+The goal of this task is to classify images of cats and dogs using the **TensorFlow/Keras** framework. The project highlights the efficiency of Transfer Learning compared to traditional CNN architectures when working with specific datasets.
+
+## ⚙️ Technologies & Environment
+* **Google Colab:** Used with **T4 GPU** acceleration for faster training.
+* **Kaggle API:** Integrated via `kagglehub` to stream the dataset directly into the cloud environment.
+* **TensorFlow & Keras:** Core libraries for building and training the neural networks.
+* **Matplotlib:** Used for visualizing training/validation accuracy and loss curves.
+
+## Dataset Details
+* **Source:** [Kaggle - Dogs vs Cats Dataset](https://www.kaggle.com/datasets/salader/dogs-vs-cats)
+* **Preprocessing:** * Resizing all images to $150 \times 150$ pixels.
+    * Rescaling pixel values to $[0, 1]$ using `ImageDataGenerator`.
+    * Splitting data into **Training (80%)** and **Validation (20%)** sets.
+
+
+
+## Model Architectures
+
+### 1. Custom CNN (From Scratch)
+A sequential model designed to learn features from the ground up:
+* **Feature Extraction:** Multiple `Conv2D` layers with `ReLU` activation.
+* **Dimensionality Reduction:** `MaxPooling2D` layers to reduce spatial size.
+* **Classification:** A `Flatten` layer followed by a `Dense` hidden layer (128 units).
+* **Output:** A single neuron with `Sigmoid` activation for binary classification.
+
+
+
+### 2. Transfer Learning (MobileNetV2)
+Utilizing a state-of-the-art model pre-trained on the **ImageNet** dataset:
+* **Base Model:** `MobileNetV2` with `include_top=False` to remove the original classifier.
+* **Freezing:** The base layers were frozen (`trainable = False`) to retain pre-learned features.
+* **Head:** Added a `GlobalAveragePooling2D` layer and a final `Dense` sigmoid layer.
+
+
+
+## Performance Comparison
+| Metric | Custom CNN | Transfer Learning (MobileNetV2) |
+| :--- | :--- | :--- |
+| **Training Time** | Slower | **Much Faster** |
+| **Accuracy** | ~75% | **~96%+** |
+| **Complexity** | Manual Tuning | Optimized Architecture |
+
+## Usage
+1. Open the provided `.ipynb` file in **Google Colab**.
+2. Run the authentication cell with your Kaggle Credentials:
+   ```python
+   os.environ['KAGGLE_USERNAME'] = "your_username"
+   os.environ['KAGGLE_KEY'] = "your_key"
